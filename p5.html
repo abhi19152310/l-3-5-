@@ -1,0 +1,58 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>calculator</title>
+
+<script>
+function calc(e){
+    var e1 = parseFloat(document.getElementById("e1").value);
+    var e2 = parseFloat(document.getElementById("e2").value);
+    var result = document.getElementById("info");
+
+    switch (e){
+        case "add":
+            result.innerHTML = "Addition is: " + (e1 + e2);
+            break;
+
+        case "sub":
+            result.innerHTML = "Subtraction is: " + (e1 - e2);
+            break;
+
+        case "mul":
+            result.innerHTML = "Multiplication is: " + (e1 * e2);
+            break;
+
+        case "div":
+            if(e2 === 0){
+                result.innerHTML = "Zero division not possible";
+                break;
+            }
+            result.innerHTML = "Division is: " + (e1 / e2);
+            break;
+
+        default:
+            result.innerHTML = "Answer is: 0";
+    }
+}
+</script>
+
+</head>
+
+<body>
+<h1>Calculator</h1>
+<h3>Enter numbers:</h3>
+<p>Number 1:</p><input type="number" id="e1" step="any">
+<p>Number 2:</p><input type="number" id="e2" step="any">
+
+<br><br>
+
+<button onclick="calc('add')">Add</button>
+<button onclick="calc('sub')">Subtract</button>
+<button onclick="calc('mul')">Multiply</button>
+<button onclick="calc('div')">Divide</button>
+<h1 id="info"></h1>
+<h1>Devara Abhishek</h1>
+<h1>24BKT0064</h1>
+
+</body>
+</html>
